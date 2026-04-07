@@ -1,13 +1,13 @@
-<p align="center">
-    <a target="_blank" href='https://url.cn/Z4lzPLaF'>
-    <img src="https://website-python-1300615378.cos.ap-nanjing.myqcloud.com/ads%2F1040x100-tencent.jpg" width="100%"/>
+<p align="center" id='大礼包-banner'>
+    <a target="_blank" href='http://python4office.cn/fuli/fuli-source-0726/'>
+    <img src="https://banner-1300615378.cos.ap-guangzhou.myqcloud.com/%E6%A8%AA%E6%9D%A1/Python%E5%A4%A7%E7%A4%BC%E5%8C%85.jpg" width="100%"/>
     </a>   
 </p>
 <p align="center">
 	👉 <a target="_blank" href="https://www.python-office.com/office/robot.html">项目官网</a> 👈
 </p>
 <p align="center">
-	👉 <a target="_blank" href="https://python-office-1300615378.cos.ap-chongqing.myqcloud.com/python-office.jpg">本开源项目的交流群</a> 👈
+	👉 <a target="_blank" href="http://www.python4office.cn/wechat-group/">本开源项目的交流群</a> 👈
 </p>
 
 
@@ -18,26 +18,20 @@
     	<a target="_blank" href='https://gitee.com/CoderWanFeng//PyOfficeRobot/'>
 		<img src='https://gitee.com/CoderWanFeng//PyOfficeRobot/badge/star.svg?theme=dark' alt='gitee star'/>
 	</a>
-  	<a href="https://mp.weixin.qq.com/s/Jf_EVdKlVnHhK68fW5OA6A">
-	<img src="https://img.shields.io/badge/QQ-1090738447-orange"/>
-  </a>
-    	<a href="https://mp.weixin.qq.com/s/wx-JkgOUoJhb-7ZESxl93w">
+<a href="https://mp.weixin.qq.com/s/4Szn7qE3YkBU66amRgmAEw">
+  <img src="https://img.shields.io/badge/加入-AI编程训练营-red" alt="AI编程训练营">
+</a>
+    	<a href="http://www.python4office.cn/wechat-group/">
 	<img src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1-%E4%BA%A4%E6%B5%81%E7%BE%A4-brightgreen"/>
   </a>
 
 </p>
 
-
-
-
-
-
 # 又一个微信聊天机器人横空出世了，人人可用！
 
+之前给大家分享过一个微信机器人：[一个15分钟的视频，教你用Python创建自己的微信聊天机器人！](https://www.bilibili.com/video/BV1Q64y1Z7TB/)
 
-之前给大家分享过一个微信机器人：[一个15分钟的视频，教你用Python创建自己的微信聊天机器人！](http://t.cn/A66p30bI)
-
-但是之前这个机器人，需要基于网页版才能用；然而很多朋友的微信，是不能登录网页版微信的。
+但是之前这个机器人，需要基于网页版才能用(有网页版微信的同学，还可以去继续用)；然而很多朋友的微信，是不能登录网页版微信的。
 
 > 有没有一种微信机器人，任何人的微信都可以用，不需要网页微信功能呢？
 
@@ -46,23 +40,35 @@
 
 ## 1、安装PyOfficeRobot
 
-1行命令，安装PyOfficeRobot这个库
+1行命令，安装PyOfficeRobot这个库。[安装视频](https://www.bilibili.com/video/BV1S84y1m7xd/?p=2/)
+
 ```
-pip install -i https://pypi.tuna.tsinghua.edu.cn/simple PyOfficeRobot -U
+pip install -i https://mirrors.aliyun.com/pypi/simple/ PyOfficeRobot -U
 ```
 
-## 2、视频教程
+目前不支持最新版微信，支持的微信版本时3.9，下载链接：[https://pan.quark.cn/s/f32e9b832284](https://pan.quark.cn/s/f32e9b832284)
 
-- 💻[001-项目发布](https://www.bilibili.com/video/BV1Xa411u7yU)
+## 2、功能演示
 
-- [002-发消息](https://www.bilibili.com/video/BV1Jt4y1j7F1)
+- ⭐本机器人使用完全免费，全部功能的演示视频，扫码下图直达👇 +
+  项目源码：[Github](https://gitee.com/CoderWanFeng/PyOfficeRobot/demo)、[gitee](https://gitee.com/CoderWanFeng/PyOfficeRobot)
 
-- [003-发文件](https://www.bilibili.com/video/BV1te4y1y7Ro)
+<p align="center" id='10讲机器人-banner'>
+    <a target="_blank" href='https://www.python-office.com/course-002/10-PyOfficeRobot/10-PyOfficeRobot.html'>
+    <img src="https://website-python-1300615378.cos.ap-nanjing.myqcloud.com/course/10%E8%AE%B2%E6%9C%BA%E5%99%A8%E4%BA%BA-%E6%A8%AA.jpg" width="100%"/>
+    </a>   
+</p>
 
-- [004-根据关键词，自动回复](https://www.bilibili.com/video/BV1fV4y1M7ju)
+> 持续更新中，交流群：[点我加入](http://www.python4office.cn/wechat-group/)
 
-- ⭐持续更新中，交流群：[点我加入](http://www.python4office.cn/wechat-group/)
+#### 微信机器人-其它实现方式
 
+| 功能说明            | 视频                                                   | 代码                                                        |
+|-----------------|------------------------------------------------------|-----------------------------------------------------------|
+| 机器人.exe         | [点我直达](https://www.bilibili.com/video/BV1Q64y1Z7TB/) |                                                           |
+| ChatGPT版本       | [点我直达](https://www.bilibili.com/video/BV1Dx4y157qy)  | [点我直达](https://mp.weixin.qq.com/s/HJfLZILUOWn4TK8qk3DL9w) |
+| ⌚wxpy-24小时，后台运行 | [点我直达](https://www.bilibili.com/video/BV11L411L7oi/) | [点我直达](https://mp.weixin.qq.com/s/ubJ1OhOFVKfFVT8sBNZ0pg) |
+| 企业微信机器人         |                                                      | [点我直达](https://mp.weixin.qq.com/s/mt-ONvz0DdhbMB96eTZDKA) |
 
 ## 3、功能Demo
 
@@ -73,44 +79,16 @@ pip install -i https://pypi.tuna.tsinghua.edu.cn/simple PyOfficeRobot -U
 
 ---
 
-![](https://python-office-1300615378.cos.ap-chongqing.myqcloud.com/python-office-qr.jpg)
+<p align="center" id='开源交流群-banner'>
+<a target="_blank" href='https://cos.python-office.com/group%2Ffree-group.jpg'>
+<img src="https://cos.python-office.com/python-office-qr.jpg" width="100%"/>
+</a> 
+</p>
 
-
-## ⭐Star 
+## ⭐Star
 
 [![Stargazers over time](https://starchart.cc/CoderWanFeng/PyOfficeRobot.svg)](https://starchart.cc/CoderWanFeng/PyOfficeRobot)
 
+## 致谢项目
 
-## 📕拓展资料
-
-
-<p align="center" id='30讲自动化办公-banner'>
-    <a target="_blank" href='http://gk.link/a/10E3B'>
-    <img src="https://website-python-1300615378.cos.ap-nanjing.myqcloud.com/%E5%BC%95%E5%AF%BC%E8%B6%85%E9%93%BE%E6%8E%A5%2Fauto-work.jpg" width="100%"/>
-    </a>   
-</p>
-
-<p align="center" id='100本电子书-banner'>
-    <a target="_blank" href='https://mp.weixin.qq.com/s/H3us6_7wg2QspGZfGtfDZw'>
-    <img src="https://website-python-1300615378.cos.ap-nanjing.myqcloud.com/%E5%BC%95%E5%AF%BC%E8%B6%85%E9%93%BE%E6%8E%A5%2Febook.jpg" width="100%"/>
-    </a>   
-</p>
-
-<p align="center" id='实战项目-banner'>
-    <a target="_blank" href='http://www.python4office.cn/python-project-list/'>
-    <img src="https://website-python-1300615378.cos.ap-nanjing.myqcloud.com/%E5%BC%95%E5%AF%BC%E8%B6%85%E9%93%BE%E6%8E%A5%2Fproject.jpg" width="100%"/>
-    </a>   
-</p>
-
-<p align="center" id='11个软件-banner'>
-    <a target="_blank" href='https://mp.weixin.qq.com/s/uE1M8ESBQ3wJ_q-Cl1aNvg'>
-    <img src="https://website-python-1300615378.cos.ap-nanjing.myqcloud.com/%E5%BC%95%E5%AF%BC%E8%B6%85%E9%93%BE%E6%8E%A5%2Fsoft-11.jpg" width="100%"/>
-    </a>   
-</p>
-
-
-<p align="center" id='25个学习资源-banner'>
-    <a target="_blank" href='https://mp.weixin.qq.com/s/_01V8I7rVkgvIIo7ygwwQA'>
-    <img src="https://website-python-1300615378.cos.ap-nanjing.myqcloud.com/%E5%BC%95%E5%AF%BC%E8%B6%85%E9%93%BE%E6%8E%A5%2Fpy-25-source.jpg" width="100%"/>
-    </a>   
-</p>
+- [wxauto](https://github.com/cluic/wxauto)

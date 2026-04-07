@@ -1,14 +1,25 @@
 # -*-coding:utf-8-*-
+'''
+@学习网站      ：https://www.python-office.com
+@读者群     ：http://www.python4office.cn/wechat-group/
+@作者  ：B站/抖音/微博/小红书/公众号，都叫：程序员晚枫，微信：python-office
+@代码日期    ：2022/9/26 21:43
+@本段代码的视频说明     ：
+'''
 # sys.stdout = io.TextIOWrapper(sys.stdout.buffer,encoding='gb18030')
 
-
-import uiautomation as uia
-import win32gui, win32con
-import win32clipboard as wc
-import time
 import os
+import time
+from ctypes import *
+from pathlib import Path
 
-PUBLISH_ID = '公众号：程序员晚枫'
+import uiautomation as ui_CoderWanFeng
+import win32clipboard  # pywin32
+import win32clipboard as wc
+import win32con
+import win32gui
+
+PUBLISH_ID = '公众号：Python自动化办公社区'
 
 COPYDICT = {}
 
@@ -24,7 +35,7 @@ class WxParam:
 
 class WxUtils:
     def SplitMessage(MsgItem):
-        uia.SetGlobalSearchTimeout(0)
+        ui_CoderWanFeng.SetGlobalSearchTimeout(0)
         MsgItemName = MsgItem.Name
         if MsgItem.BoundingRectangle.height() == WxParam.SYS_TEXT_HEIGHT:
             Msg = ('SYS', MsgItemName, ''.join([str(i) for i in MsgItem.GetRuntimeId()]))
@@ -48,7 +59,7 @@ class WxUtils:
                 Msg = (User.Name, MsgItemName, ''.join([str(i) for i in MsgItem.GetRuntimeId()]))
             except:
                 Msg = ('SYS', MsgItemName, ''.join([str(i) for i in MsgItem.GetRuntimeId()]))
-        uia.SetGlobalSearchTimeout(10.0)
+        ui_CoderWanFeng.SetGlobalSearchTimeout(10.0)
         return Msg
 
     def SetClipboard(data, dtype='text'):
@@ -87,7 +98,7 @@ class WxUtils:
         return im
 
     def SavePic(savepath=None, filename=None):
-        Pic = uia.WindowControl(ClassName='ImagePreviewWnd', Name='图片查看')
+        Pic = ui_CoderWanFeng.WindowControl(ClassName='ImagePreviewWnd', Name='图片查看')
         Pic.SendKeys('{Ctrl}s')
         SaveAs = Pic.WindowControl(ClassName='#32770', Name='另存为...')
         SaveAsEdit = SaveAs.EditControl(ClassName='Edit', Name='文件名:')
@@ -136,9 +147,9 @@ class WxUtils:
 
 class WeChat:
     def __init__(self):
-        self.UiaAPI = uia.WindowControl(ClassName='WeChatMainWndForPC')
+        self.UiaAPI = ui_CoderWanFeng.WindowControl(ClassName='WeChatMainWndForPC')
         self.SessionList = self.UiaAPI.ListControl(Name='会话')
-        self.EditMsg = self.UiaAPI.EditControl(Name='输入')
+        # self.EditMsg = self.UiaAPI.EditControl(Name='编辑')
         self.SearchBox = self.UiaAPI.EditControl(Name='搜索')
         self.MsgList = self.UiaAPI.ListControl(Name='消息')
         self.SessionItemList = []
@@ -151,13 +162,13 @@ class WeChat:
             self.SessionItemList = []
         for i in range(100):
             try:
-                name = self.SessionItem.Name
+                wf_name = self.SessionItem.Name
             except:
                 break
-            if name not in self.SessionItemList:
-                self.SessionItemList.append(name)
-            if name not in SessionList:
-                SessionList.append(name)
+            if wf_name not in self.SessionItemList:
+                self.SessionItemList.append(wf_name)
+            if wf_name not in SessionList:
+                SessionList.append(wf_name)
             self.SessionItem = self.SessionItem.GetNextSiblingControl()
         return SessionList
 
@@ -178,6 +189,9 @@ class WeChat:
         who : 要打开的聊天框好友名，str;  * 最好完整匹配，不完全匹配只会选取搜索框第一个
         RollTimes : 默认向下滚动多少次，再进行搜索
         '''
+        while win32gui.FindWindow('ChatWnd', None):
+            ui_CoderWanFeng.WindowControl(ClassName='ChatWnd').SwitchToThisWindow()
+            ui_CoderWanFeng.WindowControl(ClassName='ChatWnd').ButtonControl(Name='关闭').Click(simulateMove=False)
         self.UiaAPI.SwitchToThisWindow()
         RollTimes = 10 if not RollTimes else RollTimes
 
@@ -198,12 +212,13 @@ class WeChat:
             self.Search(who)
             return roll_to(RollTimes=1)
 
-    def SendMsg(self, msg, clear=True):
+    def SendMsg(self, msg, who, clear=True):
         '''向当前窗口发送消息
         msg : 要发送的消息
         clear : 是否清除当前已编辑内容
         '''
         self.UiaAPI.SwitchToThisWindow()
+        self.EditMsg = self.UiaAPI.EditControl(SubName=who)
         if clear:
             self.EditMsg.SendKeys('{Ctrl}a', waitTime=0)
         self.EditMsg.SendKeys(msg, waitTime=0)
@@ -253,9 +268,9 @@ class WeChat:
         self.SendClipboard()
         return 1
 
-    def SendClipboard(self):
+    def SendClipboard(self, who):
         '''向当前聊天页面发送剪贴板复制的内容'''
-        self.SendMsg('{Ctrl}v')
+        self.SendMsg('{Ctrl}v', who)
 
     @property
     def GetAllMessage(self):
@@ -269,10 +284,10 @@ class WeChat:
     @property
     def GetLastMessage(self):
         '''获取当前窗口中最后一条聊天记录'''
-        uia.SetGlobalSearchTimeout(1.0)  # 每秒更新一次
+        ui_CoderWanFeng.SetGlobalSearchTimeout(1.0)  # 每秒更新一次
         MsgItem = self.MsgList.GetChildren()[-1]
         Msg = WxUtils.SplitMessage(MsgItem)
-        uia.SetGlobalSearchTimeout(10.0)
+        ui_CoderWanFeng.SetGlobalSearchTimeout(10.0)
         return Msg
 
     def LoadMoreMessage(self, n=0.1):
@@ -297,4 +312,52 @@ class WeChat:
 
     def SavePic(self, savepath=None, filename=None):
         WxUtils.SavePic()
-        # Pic = uia.WindowControl(ClassName='ImagePreviewWnd', Name='图片查看')
+        # Pic = ui_CoderWanFeng.WindowControl(ClassName='ImagePreviewWnd', Name='图片查看')
+
+    ################################微信发文件崩溃 https://blog.csdn.net/weixin_45081575/article/details/126810748
+
+    def test_SendFiles(self, filepath, who, not_exists='ignore'):
+        """向当前聊天窗口发送文件
+        not_exists: 如果未找到指定文件，继续或终止程序
+        filepath: 要复制文件的绝对路径"""
+        if not Path(filepath).exists():
+            raise BaseException(f'你指定的文件不存在，请检查filepath后，重新运行：{filepath}')
+
+        class DROPFILES(Structure):
+            _fields_ = [
+                ("pFiles", c_uint),
+                ("x", c_long),
+                ("y", c_long),
+                ("fNC", c_int),
+                ("fWide", c_bool),
+            ]
+
+        def setClipboardFiles(paths):
+            files = ("\0".join(paths)).replace("/", "\\")
+            data = files.encode("U16")[2:] + b"\0\0"
+            wc.OpenClipboard()
+            try:
+                wc.EmptyClipboard()
+                wc.SetClipboardData(
+                    wc.CF_HDROP, matedata + data)
+            finally:
+                wc.CloseClipboard()
+
+        def readClipboardFilePaths():
+            wc.OpenClipboard()
+            try:
+                return wc.GetClipboardData(win32clipboard.CF_HDROP)
+            finally:
+                wc.CloseClipboard()
+
+        pDropFiles = DROPFILES()
+        pDropFiles.pFiles = sizeof(DROPFILES)
+        pDropFiles.fWide = True
+        matedata = bytes(pDropFiles)
+        filepath = str(Path(filepath).absolute())
+        filename = [r"%s" % filepath]
+        setClipboardFiles(filename)
+
+        # wc.CloseClipboard()
+        self.SendClipboard(who)
+        return 1
